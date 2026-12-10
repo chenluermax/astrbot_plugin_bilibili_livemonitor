@@ -144,8 +144,19 @@ class LiveMonitorPlus(Star):
             logger.warning("没有配置任何推送目标，请在插件配置中设置 groups")
             return
 
+        if hasattr(msg, "use_markdown"):
+            msg.use_markdown(False)
+
         for umo in umos:
             try:
+                parts = str(umo).split(":", 2)
+                if len(parts) == 3:
+                    platform_id, msg_type, session_id = parts
+                    platform = self.context.get_platform_inst(platform_id)
+                    if platform and hasattr(platform, "remember_session_scene"):
+                        scene = "group" if "Group" in msg_type else "c2c"
+                        platform.remember_session_scene(session_id, scene)
+
                 if self._loop is not None:
                     asyncio.run_coroutine_threadsafe(
                         self.context.send_message(umo, msg),
@@ -467,7 +478,7 @@ class LiveMonitorPlus(Star):
             res += "🔥 正在直播：\n" + "\n".join(active) + "\n\n"
         if offline:
             res += "💤 正在休息：\n" + "\n".join(offline)
-        yield event.plain_result(res)
+        yield event.plain_result(res).use_markdown(False)
 
     @filter.event_message_type(filter.EventMessageType.GROUP_MESSAGE)
     async def on_group_message(self, event: AstrMessageEvent):

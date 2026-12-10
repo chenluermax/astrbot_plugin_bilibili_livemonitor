@@ -1,4 +1,6 @@
 name: astrbot_plugin_bilibili_livemonitor
-display_name: bilibili直播提醒
-desc: bilibili开播下播提醒
-version: v1.2.0
+display_name: bilibili/斗鱼/虎牙直播提醒
+desc: bilibili/斗鱼/虎牙开播下播提醒与直播间状态查询
+version: v1.2.1
+author: Dayanshifu (customized by chenluermax)
+repo: https://github.com/chenluermax/astrbot_plugin_bilibili_livemonitor
