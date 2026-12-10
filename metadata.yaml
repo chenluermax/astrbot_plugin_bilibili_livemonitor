@@ -1,0 +1,4 @@
+name: astrbot_plugin_bilibili_livemonitor
+display_name: bilibili直播提醒
+desc: bilibili开播下播提醒
+version: v1.2.0
